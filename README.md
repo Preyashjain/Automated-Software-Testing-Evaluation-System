@@ -9,7 +9,7 @@ This system processes structured JSON test records spanning **web**, **api**, **
 1. Validates and ingests input records
 2. Runs Java-based code analysis (complexity, assertions, language detection)
 3. Extracts 384-dim sentence embeddings plus numeric metrics
-4. Classifies records into domains with 85%+ accuracy
+4. Classifies each record into one of the six domains with a scikit-learn model
 5. Generates reports and displays them in an interactive dashboard
 
 ## Architecture
@@ -68,11 +68,7 @@ cp .env.example .env
 python scripts/train_classifier.py
 ```
 
-Expected output includes per-fold accuracy and a final line like:
-
-```
-Mean accuracy: 0.95 across 6 domains
-```
+The script prints the accuracy of each fold and the mean. The bundled data is only 120 short records (20 per domain), so the score is a sanity check that the pipeline works end to end, not a benchmark.
 
 ### 6. Run the dashboard
 
